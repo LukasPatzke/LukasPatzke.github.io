@@ -5,188 +5,138 @@
     <title>Lukas Patzke</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <meta name="Description" content="Personal website of Lukas Patzke">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
-    <link rel="manifest" href="/favicons/site.webmanifest">
+    <link rel="icon" type="image/png" href="/assets/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Lukas Patzke" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
     <script type="application/ld+json">
       {
         "@context": "http://www.schema.org",
+
         "@type": "person",
         "name": "Lukas Patzke"
       }
     </script>
+    <link rel="preload" href="/assets/Raleway-VF.woff2" as="font" type="font/woff2" crossorigin>
     <style >
       @font-face {
-        font-family: 'Fira Code';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/firacode/v9/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2) format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      @font-face {
-        font-family: 'Fira Code';
-        font-style: normal;
-        font-weight: 500;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/firacode/v9/uU9NCBsR6Z2vfE9aq3bh3dSDqFGedA.woff2) format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        font-family: 'Raleway';
+        src: url(/assets/Raleway-VF.woff2);
       }
       :root {
         --background-color: #fafafa;
-        --text-color: rgba(0, 0, 0, 0.87);
+        --text-color: #111418;
         --primary-text-color: rgba(255, 255, 255, 0.95);
-        --primary-color: #78909c;
+        --primary-color: #404854;
         --primary-color-hover: rgba(120, 144, 156, 0.08);
         --primary-color-active: rgba(120, 144, 156, 0.12);
         --primary-color-focus: rgba(120, 144, 156, 0.16);
       }
-      body.dark   { 
-        --background-color: #303030;
-        --text-color: rgba(255, 255, 255, 0.87);
-        --primary-text-color: var(--text-color);
-        --primary-color: #4b636e;
-        --primary-color-hover: rgba(75, 99, 110, 0.16);
-        --primary-color-active: rgba(75, 99, 110, 0.24);
-        --primary-color-focus: rgba(75, 99, 110, 0.32);
-      }
       body {
-        font-family: 'Fira Code', monospace;
+        font-family: 'Raleway', sans-serif;
+        font-display: swap;
         background-color: var(--background-color);
         color: var(--text-color);
-        transition: background-color 400ms;
-        transition: color 400ms;
         margin: 0;
         animation: 0s ease 0s 1 normal none running none;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
       }
-      .header {
-        margin: 0;
-        text-align: center;
-        background-color: var(--primary-color);
-        color: var(--primary-text-color);
-        padding: 1em 0;
-      }
-      #container {
+      .container {
         max-width: 20em;
-        margin: 0 auto;
-        text-align: center;
       }
       .contact {
         padding: 3em 0;
       }
       .contact > div {
-        margin-top: 2em;
+        margin-top: 1em;
       }
-      .button {
-        min-width: 64px;
-        line-height: 36px;
-        padding: 8px 16px;
-        color: inherit;
-        text-decoration: inherit;
-        border-radius: 2px;
-        border: 1px solid var(--text-color);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-      }
-      .button:hover,
-      .icon:hover {
+      .tag:hover {
         background-color: var(--primary-color-hover);
       }
-      .button:focus,
-      .icon:focus {
+      .tag:focus {
         background-color: var(--primary-color-focus);
         outline: none;
       }
-      .icon {
-        display: inline-block;
+      .tag {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
         color: inherit;
         cursor: pointer;
-        border-radius: 1.5em;
-        width: 3em;
-        height: 3em;
-        line-height: 3em;
-        font-size: 20px;
+        border-radius: 1em;
+        line-height: 1.8em;
+        padding-inline: 0.5em;
+        text-decoration: none;
+        border: 1px solid var(--primary-color);
       }
-      .fa {
-        vertical-align: -.3em;
-        width: 1.2em;
-        height: 1.2em;
-        stroke: var(--text-color);
+      .icon {
+        width: 1em;
+        height: 1em;
+        margin-right: 0.4em;
         fill: var(--text-color);
       }
       .label {
-        font-weight: bold;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
       }
       .value {
-        margin-top: 0.5em;
-      }
-      .fab {
-        position: fixed;
-        right: 1em;
-        bottom: 2em;
-        background-color: var(--primary-color-active);
+        user-select: all;
       }
       @media (prefers-color-scheme: dark) {
         :root { 
-        --background-color: #303030;
+        --background-color: #1C2127;
         --text-color: rgba(255, 255, 255, 0.87);
-        --primary-color: #4b636e;
+        --primary-color: #8F99A8;
         --primary-color-hover: rgba(75, 99, 110, 0.16);
         --primary-color-active: rgba(75, 99, 110, 0.24);
         --primary-color-focus: rgba(75, 99, 110, 0.32);
       }
-        .fab {display: none;}
       }
     </style>
-    <script>
-      function selectText(containerid) {
-        if (window.getSelection) {
-            var range = document.createRange();
-            range.selectNode(document.getElementById(containerid));
-            window.getSelection().removeAllRanges();
-            window.getSelection().addRange(range);
-        }
-    }
-    </script>
   </head>
   <body id="body">
     <!-- Oh, you're going this far? -->
-    <div class="header">
-      <h1>Lukas Patzke</h1>
-    </div>
     <div id="container">
-      <div class="contact">
-        <!-- You can base 64 elephants on this: -->
+      <div id="header">
+        <h1>Lukas Patzke</h1>
         <div>
-          <div class="label">Phone</div>
-          <div id="phone" role="button" class="value" onClick="selectText('phone');">KzQ5MTcxMjUxNA==</div>
-        </div>
-        <div>
-          <div class="label">Email</div>
-          <div id="email" role="button" class="value" onClick="selectText('email');">bHVrYXNAcGF0emtlLm1l</div>
-        </div>
-        <div>
-          <div class="label">Social</div>
-          <div class="value">
-            <a class="icon" aria-label="Github" href="https://github.com/LukasPatzke">
-              <svg class="fa">
-                <use xlink:href="/fa/selection.svg#github"></use>
-              </svg>
-            </a>
-            <a class="icon" aria-label="LinkedIn" href="https://de.linkedin.com/in/lukaspatzke">
-              <svg class="fa">
-                <use xlink:href="/fa/selection.svg#linkedin"></use>
-              </svg>
-            </a>
-          </div>
+          <span>Converting coffee into aircraft for a living.</span>
         </div>
       </div>
-        <span role="button" aria-label="toggle dark mode" class="fab icon" onclick="document.getElementById('body').classList.toggle('dark')">
-          <svg  class="fa">
-            <use xlink:href="fa/selection.svg#adjust"></use>
-          </svg>
-        </span>
+      <div class="contact">
+        <!-- You can base 64 elephants on this: -->
+        <div class="label">
+            <svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9,12.41c-0.06-0.06-3.37-2-3.48-2.05c-0.11-0.05-0.22-0.08-0.32-0.08c-0.15,0-0.34,0.11-0.57,0.32c-0.23,0.22-0.94,1.19-1.15,1.4c-0.21,0.22-0.38,0.32-0.52,0.32c-0.07,0-0.15-0.02-0.25-0.06c-0.1-0.04-1.16-0.58-3.36-2.52c-2.2-1.93-2.49-3.2-2.5-3.55c0-0.14,0.11-0.31,0.32-0.52c0.22-0.21,0.45-0.41,0.7-0.6c0.25-0.19,0.49-0.4,0.7-0.62c0.22-0.23,0.32-0.42,0.32-0.57c0-0.11-0.03-0.21-0.08-0.32C5.66,3.46,3.66,0.15,3.59,0.08C3.44-0.07,2.85,0,2.55,0.16C0.16,1.46-0.03,3.2,0,3.89c0.04,0.71,0.49,4.46,4.16,7.95C8.72,16.17,11.89,16,12.1,16c0.69,0,2.82-0.38,3.72-2.55C15.95,13.13,16.07,12.58,15.9,12.41z"/>
+            </svg>
+          <span id="phone" role="button" class="value">KzQ5MTcxMjk4MjUxNA==</span>
+        </div>
+        <div class="label">
+            <svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M5.81598 8.37141C5.81598 9.8857 6.41941 10.6446 7.6297 10.6446C8.90284 10.6446 9.60113 9.69141 9.71884 7.78513L9.83884 5.4537C9.42055 5.34513 8.97598 5.28913 8.5017 5.28913C7.6537 5.28913 6.99541 5.56456 6.52341 6.11656C6.05141 6.67084 5.81598 7.4217 5.81598 8.37141M16 7.13257C16 8.06286 15.8514 8.91314 15.5543 9.68343C15.2571 10.4537 14.84 11.0549 14.3006 11.4846C13.7623 11.9131 13.1394 12.1269 12.4331 12.1269C11.912 12.1269 11.4583 11.9897 11.0766 11.7177C10.6937 11.4434 10.4354 11.0731 10.304 10.6057H10.184C9.86057 11.112 9.46057 11.4926 8.98629 11.7463C8.50971 12.0011 7.97486 12.1269 7.38057 12.1269C6.30514 12.1269 5.45714 11.7863 4.84 11.1029C4.22171 10.4206 3.91429 9.496 3.91429 8.33257C3.91429 6.992 4.32343 5.90514 5.14286 5.06857C5.96114 4.23429 7.06057 3.816 8.44114 3.816C8.94286 3.816 9.49943 3.85943 10.1097 3.94629C10.72 4.03429 11.2651 4.15657 11.7394 4.31314L11.5223 8.84914V9.08343C11.5223 10.1234 11.8663 10.6446 12.5531 10.6446C13.0743 10.6446 13.488 10.3131 13.7943 9.64914C14.1017 8.98514 14.2571 8.14057 14.2571 7.112C14.2571 6 14.0251 5.02286 13.5623 4.18057C13.1006 3.33943 12.4446 2.69029 11.592 2.23429C10.7406 1.77829 9.76229 1.552 8.65829 1.552C7.25257 1.552 6.02971 1.83771 4.98743 2.41029C3.94743 2.98171 3.15429 3.80114 2.60571 4.86514C2.05714 5.92686 1.784 7.16114 1.784 8.56571C1.784 10.4526 2.296 11.904 3.31886 12.9177C4.34286 13.9326 5.81143 14.4389 7.728 14.4389C9.18743 14.4389 10.7097 14.1474 12.2949 13.5611V15.1611C10.9086 15.7211 9.39886 16 7.768 16C5.32229 16 3.41714 15.3509 2.05143 14.0549C0.684571 12.7566 0 10.9474 0 8.62514C0 6.92686 0.369143 5.416 1.10971 4.09257C1.84914 2.77029 2.87543 1.75771 4.18629 1.05486C5.49714 0.350857 6.98171 0 8.64 0C10.0731 0 11.3497 0.293714 12.4674 0.877714C13.5886 1.464 14.4571 2.29943 15.0743 3.38171C15.6926 4.464 16 5.71429 16 7.13257"/>
+            </svg>
+          <span id="email" role="button" class="value">bHVrYXNAcGF0emtlLm1l</span>
+        </div>
+        <div class="tags">
+          <a class="tag" aria-label="Github" href="https://github.com/LukasPatzke" target="_blank">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+              <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path>
+            </svg>
+            <span>LukasPatzke</span>
+          </a>
+          <a class="tag" aria-label="LinkedIn" href="https://de.linkedin.com/in/lukaspatzke" target="_blank">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+              <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path>
+            </svg>
+            <span>lukaspatzke</span>
+          </a>
+        </div>
+      </div>
     </div>
   </body>
 </html>
